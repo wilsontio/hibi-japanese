@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hibi Japanese</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="study-panel" aria-labelledby="app-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Daily beginner Japanese</p>
+            <h1 id="app-title">Hibi Japanese</h1>
+          </div>
+          <div class="streak" aria-label="Current study streak">
+            <span id="streak-count">0</span>
+            <small>day streak</small>
+          </div>
+        </header>
+
+        <nav class="mode-tabs" aria-label="Practice modes">
+          <button class="tab active" data-mode="lesson" type="button">Lesson</button>
+          <button class="tab" data-mode="kana" type="button">Kana</button>
+          <button class="tab" data-mode="quiz" type="button">Quiz</button>
+          <button class="tab" data-mode="review" type="button">Review</button>
+        </nav>
+
+        <section class="lesson-card conversation-card" id="lesson-view">
+          <div class="lesson-meta">
+            <span id="lesson-label">Conversation 1 of 4</span>
+            <span id="lesson-topic">Cafe greetings</span>
+          </div>
+          <div class="conversation-lines" id="conversation-lines"></div>
+          <div class="lesson-note">
+            <strong id="lesson-goal">Goal</strong>
+            <p id="lesson-summary">Greet someone and say what you want.</p>
+          </div>
+          <div class="vocab-panel">
+            <div class="vocab-heading">
+              <strong>Vocabulary</strong>
+              <span id="vocab-count">0 words</span>
+            </div>
+            <div class="vocab-list" id="vocab-list"></div>
+          </div>
+          <div class="action-row">
+            <button class="icon-button" id="prev-phrase" type="button" aria-label="Previous conversation">‹</button>
+            <button class="primary-button" id="mark-learned" type="button">Mark practiced</button>
+            <button class="icon-button" id="next-phrase" type="button" aria-label="Next conversation">›</button>
+          </div>
+        </section>
+
+        <section class="lesson-card hidden" id="kana-view">
+          <div class="lesson-meta">
+            <span>Hiragana starter</span>
+            <span id="kana-score">0 / 0 known</span>
+          </div>
+          <div class="kana-grid" id="kana-grid" aria-label="Hiragana practice grid"></div>
+        </section>
+
+        <section class="lesson-card hidden" id="quiz-view">
+          <div class="lesson-meta">
+            <span id="quiz-progress">Question 1 of 5</span>
+            <span id="quiz-result">Ready</span>
+          </div>
+          <p class="quiz-prompt" id="quiz-question">What does this mean?</p>
+          <div class="japanese-text quiz-word" id="quiz-ja">こんにちは</div>
+          <div class="choices" id="quiz-choices"></div>
+          <button class="primary-button full-width" id="next-question" type="button">Next question</button>
+        </section>
+
+        <section class="lesson-card hidden" id="review-view">
+          <div class="lesson-meta">
+            <span>Today</span>
+            <span id="review-date"></span>
+          </div>
+          <div class="review-grid">
+            <div>
+              <strong id="learned-count">0</strong>
+              <span>conversations practiced</span>
+            </div>
+            <div>
+              <strong id="kana-count">0</strong>
+              <span>kana recognized</span>
+            </div>
+            <div>
+              <strong id="quiz-count">0</strong>
+              <span>quiz answers correct</span>
+            </div>
+          </div>
+          <label class="reflection-label" for="reflection">Tiny note in English or Japanese</label>
+          <textarea id="reflection" rows="4" placeholder="Example: Today I remembered arigatou."></textarea>
+        </section>
+      </section>
+
+      <aside class="side-panel" aria-label="Daily study plan">
+        <div class="sun-card">
+          <div class="sun" aria-hidden="true"></div>
+          <div>
+            <h2>10 minutes today</h2>
+            <p>Read today's conversation aloud, review the vocabulary, then do a short quiz. Small daily wins are the whole point.</p>
+          </div>
+        </div>
+        <ol class="daily-list">
+          <li><span>1</span>Read each line twice.</li>
+          <li><span>2</span>Match kana to sounds.</li>
+          <li><span>3</span>Quiz without overthinking.</li>
+        </ol>
+      </aside>
+    </main>
+
+    <script src="app.js?v=2026-05-04-anchored-daily"></script>
+  </body>
+</html>
