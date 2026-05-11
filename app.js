@@ -1,4 +1,4 @@
-const lessons = [
+const fallbackLessons = [
   {
     title: "Ordering at a cafe",
     goal: "Order a drink, ask for a recommendation, and choose whether to stay or take it to go.",
@@ -225,6 +225,8 @@ const lessons = [
     ],
   },
 ];
+
+const lessons = window.hibiLessons || fallbackLessons;
 
 const quizItems = lessons.flatMap((lesson) =>
   lesson.vocab.map(([ja, romaji, en]) => ({
